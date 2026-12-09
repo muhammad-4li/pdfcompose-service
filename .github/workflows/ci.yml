@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Until pdfcompose is on the package index, install it from its repository at a release tag.
+  PDFCOMPOSE_SPEC: ${{ vars.PDFCOMPOSE_SPEC || 'pdfcompose[sign]>=0.1.0,<0.2' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install "$PDFCOMPOSE_SPEC" -e ".[dev]"
+      - run: ruff check src tests
+      - run: pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the runtime image and check it starts
+        run: |
+          docker build --target runtime -t pdfcompose-service:ci --build-arg "PDFCOMPOSE_SPEC=$PDFCOMPOSE_SPEC" .
+          docker run -d --name svc -e SERVICE_SECRET=ci -p 8000:8000 pdfcompose-service:ci
+          for i in $(seq 1 20); do curl -fs localhost:8000/health && exit 0; sleep 1; done
+          docker logs svc; exit 1
+
+  forbidden-terms:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The term list is a repository variable so it never appears in the repository.
+      # Without it the script prints a notice and passes.
+      - run: scripts/check_forbidden_terms.sh
+        env:
+          FORBIDDEN_TERMS: ${{ vars.FORBIDDEN_TERMS }}

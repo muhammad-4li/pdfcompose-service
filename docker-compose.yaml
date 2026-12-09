@@ -1,0 +1,33 @@
+# Local use:
+#   cp .env.example .env     # then set SERVICE_SECRET
+#   docker compose up --build
+# With form-field detection (large image):
+#   docker compose --profile ml up --build pdfcompose-service-ml
+services:
+  pdfcompose-service:
+    build:
+      context: .
+      target: runtime
+      args:
+        PDFCOMPOSE_SPEC: ${PDFCOMPOSE_SPEC:-pdfcompose[sign]>=0.1.0,<0.2}
+    env_file: .env
+    ports:
+      # Bound to localhost on purpose: the service is meant for a private network.
+      - "127.0.0.1:8000:8000"
+    read_only: true
+    tmpfs: [/tmp]
+    restart: unless-stopped
+    # Mount a certificate here to enable signing, and set SIGNING_CERT_PFX_PATH=/certs/signer.pfx:
+    # volumes: ["./certs:/certs:ro"]
+
+  pdfcompose-service-ml:
+    profiles: [ml]
+    build:
+      context: .
+      target: ml
+      args:
+        PDFCOMPOSE_SPEC: ${PDFCOMPOSE_SPEC:-pdfcompose[sign]>=0.1.0,<0.2}
+    env_file: .env
+    ports:
+      - "127.0.0.1:8001:8000"
+    restart: unless-stopped
