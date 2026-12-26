@@ -1,0 +1,34 @@
+name: Bug report
+description: The service answers wrongly, crashes or does not start
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Never post secrets, tokens, certificates or real documents. Report security problems privately from the Security tab.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Include the status code and the response body.
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: A minimal request that shows it
+      description: For example a curl command, with the token and hostnames removed.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Service logs
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Version and how you run it
+      description: The version from GET /health, and Docker or Python
+    validations:
+      required: true

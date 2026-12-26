@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pdfcompose-service"
-version = "0.1.0"
+version = "0.1.1"
 description = "HTTP service for pdfcompose: normalize, merge, rasterize and compose PDFs behind HMAC-authenticated endpoints."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -18,7 +18,7 @@ classifiers = [
     "Topic :: Office/Business",
 ]
 dependencies = [
-    "pdfcompose[sign]>=0.1.0,<0.2",
+    "pdfcompose[sign]>=0.1.1,<0.2",
     "fastapi>=0.115",
     "uvicorn[standard]>=0.30",
     "python-multipart>=0.0.9",
@@ -33,7 +33,7 @@ Issues = "https://github.com/muhammad-4li/pdfcompose-service/issues"
 Library = "https://github.com/muhammad-4li/pdfcompose"
 
 [project.optional-dependencies]
-detect = ["pdfcompose[detect]>=0.1.0,<0.2"]
+detect = ["pdfcompose[detect]>=0.1.1,<0.2"]
 dev = ["pytest>=8", "ruff"]
 
 [project.scripts]

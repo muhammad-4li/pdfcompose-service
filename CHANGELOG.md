@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.1] - 2026-12-26
+
+- Install the pdfcompose library from PyPI instead of its GitHub tag.
+- Issue forms and a pull request template.
+
 ## [0.1.0] - 2026-12-26
 
 First release.

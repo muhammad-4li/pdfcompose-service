@@ -6,11 +6,11 @@
 #
 # Where the library comes from is a build argument, so the image is built from a
 # released version and not from whatever is on a developer's machine. The
-# default is the release tag on GitHub; override it to use another version:
+# default is the release on PyPI; override it to use another version:
 #   docker build --build-arg PDFCOMPOSE_SPEC="pdfcompose[sign] @ git+https://github.com/muhammad-4li/pdfcompose@main" .
 
 FROM python:3.11-slim AS builder
-ARG PDFCOMPOSE_SPEC="pdfcompose[sign] @ git+https://github.com/muhammad-4li/pdfcompose@v0.1.0"
+ARG PDFCOMPOSE_SPEC="pdfcompose[sign]>=0.1.1,<0.2"
 RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
 WORKDIR /build
 COPY pyproject.toml README.md LICENSE ./
@@ -47,7 +47,7 @@ RUN --mount=type=cache,target=/root/.cache/pip \
     pip install --timeout=100 --retries=10 --index-url https://download.pytorch.org/whl/cpu torch torchvision
 # pdfcompose is already installed, so this adds only the extra's dependencies.
 RUN --mount=type=cache,target=/root/.cache/pip \
-    pip install --timeout=100 --retries=10 "pdfcompose[detect]>=0.1.0,<0.2"
+    pip install --timeout=100 --retries=10 "pdfcompose[detect]>=0.1.1,<0.2"
 USER app
 ENV OMP_NUM_THREADS=2 HF_HOME=/home/app/.cache/huggingface
 # Bake the model weights in so containers need no network at start. Best effort:

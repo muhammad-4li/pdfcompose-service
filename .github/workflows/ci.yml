@@ -13,8 +13,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # Until pdfcompose is on the package index, install it from its repository at a release tag.
-  PDFCOMPOSE_SPEC: ${{ vars.PDFCOMPOSE_SPEC || 'pdfcompose[sign] @ git+https://github.com/muhammad-4li/pdfcompose@v0.1.0' }}
+  # The released library from PyPI. Set the PDFCOMPOSE_SPEC repository variable to test against another version.
+  PDFCOMPOSE_SPEC: ${{ vars.PDFCOMPOSE_SPEC || 'pdfcompose[sign]>=0.1.1,<0.2' }}
 
 jobs:
   test:

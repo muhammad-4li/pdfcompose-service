@@ -60,7 +60,7 @@ docker compose up --build
 In another terminal, check that it is running:
 
 ```bash
-curl localhost:8000/health    # {"status":"ok","version":"0.1.0"}
+curl localhost:8000/health    # {"status":"ok","version":"0.1.1"}
 ```
 
 Then turn page 1 of a PDF into an image:
@@ -117,7 +117,6 @@ A signature made with a self-signed certificate shows as *not verified* in PDF v
 ## Development
 
 ```bash
-pip install "pdfcompose[sign] @ git+https://github.com/muhammad-4li/pdfcompose@v0.1.0"
 pip install -e '.[dev]'
 pytest && ruff check src tests
 ```

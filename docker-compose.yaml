@@ -9,7 +9,7 @@ services:
       context: .
       target: runtime
       args:
-        PDFCOMPOSE_SPEC: ${PDFCOMPOSE_SPEC:-pdfcompose[sign] @ git+https://github.com/muhammad-4li/pdfcompose@v0.1.0}
+        PDFCOMPOSE_SPEC: ${PDFCOMPOSE_SPEC:-pdfcompose[sign]>=0.1.1,<0.2}
     env_file: .env
     ports:
       # Bound to localhost on purpose: the service is meant for a private network.
@@ -26,7 +26,7 @@ services:
       context: .
       target: ml
       args:
-        PDFCOMPOSE_SPEC: ${PDFCOMPOSE_SPEC:-pdfcompose[sign] @ git+https://github.com/muhammad-4li/pdfcompose@v0.1.0}
+        PDFCOMPOSE_SPEC: ${PDFCOMPOSE_SPEC:-pdfcompose[sign]>=0.1.1,<0.2}
     env_file: .env
     ports:
       - "127.0.0.1:8001:8000"

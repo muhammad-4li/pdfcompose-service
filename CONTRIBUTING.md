@@ -2,7 +2,6 @@
 
 ```bash
 python -m venv .venv && . .venv/bin/activate
-pip install "pdfcompose[sign] @ git+https://github.com/muhammad-4li/pdfcompose@v0.1.0"
 pip install -e '.[dev]'
 pytest
 ruff check src tests

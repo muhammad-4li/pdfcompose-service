@@ -17,7 +17,6 @@ docker compose up --build
 Or with Python 3.10 or newer, from the same folder:
 
 ```bash
-pip install "pdfcompose[sign] @ git+https://github.com/muhammad-4li/pdfcompose@v0.1.0"
 pip install .
 SERVICE_SECRET=... python -m pdfcompose_service --port 8000
 ```
@@ -25,7 +24,7 @@ SERVICE_SECRET=... python -m pdfcompose_service --port 8000
 ## 2. Check that it is up
 
 ```bash
-curl localhost:8000/health    # {"status":"ok","version":"0.1.0"}
+curl localhost:8000/health    # {"status":"ok","version":"0.1.1"}
 ```
 
 ## 3. Make a token

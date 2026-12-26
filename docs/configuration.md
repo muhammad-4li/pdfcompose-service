@@ -37,5 +37,5 @@ docker compose --profile ml up --build pdfcompose-service-ml       # http://loca
 
 ## Choosing the library version
 
-The image installs [pdfcompose](https://github.com/muhammad-4li/pdfcompose) from its `v0.1.0` tag. Set the
+The image installs [pdfcompose](https://pypi.org/project/pdfcompose/) 0.1.x from PyPI. Set the
 `PDFCOMPOSE_SPEC` build argument (or the same variable in `.env`) to use another version.
