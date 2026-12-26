@@ -1,10 +1,10 @@
 # Changelog
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-26
 
 First release.
 
-- Endpoints: `/health`, `/rasterize`, `/page-dimensions`, `/normalize`, `/merge`, `/compose`, `/detect`.
+- Endpoints: `/health`, `/rasterize`, `/page-dimensions`, `/normalize`, `/merge`, `/compose`, `/detect` (experimental).
 - HMAC request tokens, checked before the body is read; fails closed (503) when no secret is set.
 - URL allowlists for manifest assets and callbacks, empty (deny all) by default.
 - Request-size limit that also covers chunked uploads.

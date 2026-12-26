@@ -14,7 +14,7 @@ concurrency:
 
 env:
   # Until pdfcompose is on the package index, install it from its repository at a release tag.
-  PDFCOMPOSE_SPEC: ${{ vars.PDFCOMPOSE_SPEC || 'pdfcompose[sign]>=0.1.0,<0.2' }}
+  PDFCOMPOSE_SPEC: ${{ vars.PDFCOMPOSE_SPEC || 'pdfcompose[sign] @ git+https://github.com/muhammad-4li/pdfcompose@v0.1.0' }}
 
 jobs:
   test:

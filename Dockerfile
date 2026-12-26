@@ -5,12 +5,12 @@
 #   ml                 runtime + form-field detection (CPU-only PyTorch). Several GB.
 #
 # Where the library comes from is a build argument, so the image is built from a
-# released version and not from whatever is on a developer's machine:
-#   docker build --build-arg PDFCOMPOSE_SPEC="pdfcompose[sign] @ git+https://github.com/<owner>/pdfcompose@v0.1.0" .
-# The default installs from the package index.
+# released version and not from whatever is on a developer's machine. The
+# default is the release tag on GitHub; override it to use another version:
+#   docker build --build-arg PDFCOMPOSE_SPEC="pdfcompose[sign] @ git+https://github.com/muhammad-4li/pdfcompose@main" .
 
 FROM python:3.11-slim AS builder
-ARG PDFCOMPOSE_SPEC="pdfcompose[sign]>=0.1.0,<0.2"
+ARG PDFCOMPOSE_SPEC="pdfcompose[sign] @ git+https://github.com/muhammad-4li/pdfcompose@v0.1.0"
 RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
 WORKDIR /build
 COPY pyproject.toml README.md LICENSE ./
